@@ -17,9 +17,11 @@ public class Document {
     private String contentType;
 
     @Column(columnDefinition = "TEXT")
-    private String extractedText; // Ready for NLP keyword/PII extraction
+    private String extractedText;
 
     private String sensitivityLevel; // PUBLIC, INTERNAL, CONFIDENTIAL
+    private String keywords;         // NLP-extracted top keywords
+    private String detectedEntities; // NLP-detected NER / PII entities
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "owner_id", nullable = false)
